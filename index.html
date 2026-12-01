@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отчёт до 10:30</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 30%, #2a0000 0%, #000 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', monospace;
+    color: #ff2b2b;
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+  }
+  .ak {
+    width: 200px;
+    height: 200px;
+    transform: rotate(180deg);
+    filter: drop-shadow(0 0 18px #ff0000);
+    animation: pulse 1.6s infinite ease-in-out;
+    margin-bottom: -20px;
+  }
+  @keyframes pulse {
+    0%, 100% { filter: drop-shadow(0 0 12px #ff0000); }
+    50% { filter: drop-shadow(0 0 30px #ff4444); }
+  }
+  .title {
+    font-size: 50px;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px #ff0000, 0 0 30px #900;
+    animation: flicker 3s infinite;
+    margin-top: 10px;
+  }
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.4; }
+  }
+  .label {
+    font-size: 14px;
+    color: #ff6b6b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 15px;
+    margin-bottom: 5px;
+  }
+  .timer {
+    font-size: 36px;
+    margin: 5px 0;
+    color: #fff;
+    text-shadow: 0 0 10px #ff0000, 0 0 25px #ff0000;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+  }
+  .smile {
+    font-size: 90px;
+    line-height: 1;
+    filter: drop-shadow(0 0 15px #ff0000);
+    animation: shake 2.5s infinite;
+    margin-top: 15px;
+  }
+  @keyframes shake {
+    0%, 90%, 100% { transform: rotate(0deg) scale(1); }
+    92% { transform: rotate(-6deg) scale(1.08); }
+    94% { transform: rotate(6deg) scale(1.08); }
+    96% { transform: rotate(-4deg) scale(1.05); }
+  }
+  .over {
+    color: #ff0000;
+    font-size: 24px;
+    margin-top: 15px;
+    animation: blink 1s infinite;
+    font-weight: bold;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+
+  <svg class="ak" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#c0392b" stroke="#500" stroke-width="2">
+      <rect x="94" y="20" width="12" height="80" rx="2"/>
+      <rect x="112" y="30" width="10" height="60" rx="2" fill="#a93226"/>
+      <rect x="88" y="95" width="24" height="35" rx="3" fill="#8e2b20"/>
+      <path d="M90 130 q-6 30 6 45 q6 8 14 4 q10 -6 6 -22 l-6 -27 z" fill="#8e2b20"/>
+      <rect x="80" y="120" width="46" height="26" rx="4"/>
+      <path d="M120 140 l16 34 q2 6 -4 8 l-10 2 q-6 1 -7 -5 l-8 -30 z" fill="#8e2b20"/>
+      <rect x="70" y="146" width="40" height="16" rx="4" fill="#7d251c"/>
+      <rect x="98" y="12" width="4" height="10"/>
+    </g>
+  </svg>
+
+  <div class="title">СКОРО</div>
+
+  <div class="label">До 10:30 осталось</div>
+  <div class="timer" id="timer">-- : -- : -- . ---</div>
+
+  <div class="smile">😈</div>
+
+<script>
+  function pad(n, len) { return String(n).padStart(len, '0'); }
+
+  function update() {
+    const now = new Date();
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 10, 30, 0, 0);
+
+    let diff = target - now;
+    const timerEl = document.getElementById('timer');
+
+    if (diff <= 0) {
+      timerEl.textContent = "00 : 00 : 00 . 000";
+      if (!document.querySelector('.over')) {
+        const over = document.createElement('div');
+        over.className = 'over';
+        over.textContent = 'ВРЕМЯ ВЫШЛО';
+        timerEl.after(over);
+      }
+      return;
+    }
+
+    const hours = Math.floor(diff / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    const ms = diff % 1000;
+
+    timerEl.textContent = `${pad(hours,2)} : ${pad(minutes,2)} : ${pad(seconds,2)} . ${pad(ms,3)}`;
+  }
+
+  update();
+  setInterval(update, 31);
+</script>
+</body>
+  </html>
